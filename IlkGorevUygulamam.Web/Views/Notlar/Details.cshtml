@@ -1,0 +1,19 @@
+﻿@model Not
+@{
+	ViewData["Title"] = "Not Ayrıntısı";
+}
+<div class="row justify-content-center">
+	<div class="col-lg-7">
+		<h1>Not Ayrıntısı</h1>
+		<div class="card shadow-sm">
+			<div class="card-body">
+				<h2 class="h4">@Model.Baslik</h2>
+				<p>@(Model.Icerik ?? "İçerik yazılmamış.")</p>
+				<span class="badge @(Model.OnemliMi ? "text-bg-danger" : "text-bg-secondary")">
+					@(Model.OnemliMi ? "Önemli" : "Normal")
+				</span>
+			</div>
+		</div>
+		<a asp-action="Index" class="btn btn-outline-secondary mt-3">Listeye Dön</a>
+	</div>
+</div>

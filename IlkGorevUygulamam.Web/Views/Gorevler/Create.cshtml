@@ -1,0 +1,21 @@
+﻿@model Gorev
+@{
+    ViewData["Title"] = "Yeni Görev";
+}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1>Yeni Görev</h1>
+        <p class="text-muted">Görev PostgreSQL veritabanına kaydedilir.</p>
+        <form asp-action="Create" method="post" class="card card-body shadow-sm">
+            <partial name="_GorevFormu" model="Model" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

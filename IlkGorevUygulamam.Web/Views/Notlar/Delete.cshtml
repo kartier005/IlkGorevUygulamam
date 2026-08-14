@@ -1,0 +1,20 @@
+@model Not
+
+@{
+	ViewData["Title"] = "Notu Sil";
+}
+
+<div class= "row justify-content-center">
+	<div class="col-lg-7">
+		<div class="alert alert-warning">Bu notu silmek istediğine emin misin?</div>
+
+		<div class="card card-body shadow-sm mb-3">
+			<h1 class="h4">@Model.Baslik</h1>
+			<p class="mb-0">@(Model.Icerik ?? "İçerik yazılmamış.")</p>
+		</div>
+		<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+			<button type="submit" class="btn btn-danger">Evet, Sil</button>
+			<a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+		</form>
+	</div>
+</div>

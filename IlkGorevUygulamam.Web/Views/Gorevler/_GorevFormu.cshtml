@@ -1,0 +1,30 @@
+﻿@model Gorev
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="mb-3">
+	<label asp-for="Baslik" class="form-label">Başlık</label>
+	<input asp-for="Baslik" class="form-control" />
+	<span asp-validation-for="Baslik" class="text-danger"></span>
+</div>
+<div class="mb-3">
+	<label asp-for="Aciklama" class="form-label">Açıklama</label>
+	<textarea asp-for="Aciklama" class="form-control" rows="4"></textarea>
+	<span asp-validation-for="Aciklama" class="text-danger"></span>
+</div>
+<div class="mb-3">
+	<label asp-for="StajyerId" class="form-label">Atanan Stajyer</label>
+	<select asp-for="StajyerId" asp-items="ViewBag.Stajyerler" class="form-select">
+		<option value="">Atama yapılmadı</option>
+	</select>
+	<span asp-validation-for="StajyerId" class="text-danger"></span>
+</div>
+<div class="form-check mb-3">
+	<input asp-for="TamamlandiMi" class="form-check-input" />
+	<label asp-for="TamamlandiMi" class="form-check-label">Tamamlandı</label>
+</div>
+<div class="mb-3">
+	<label asp-for="KategoriId" class="form-label">Kategori</label>
+	<select asp-for="KategoriId" asp-items="ViewBag.Kategoriler" class="form-select">
+		<option value="">Kategori seçilmedi</option>
+	</select>
+	<span asp-validation-for="KategoriId" class="text-danger"></span>
+</div>

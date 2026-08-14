@@ -1,0 +1,24 @@
+﻿@model Gorev
+@{
+	ViewData["Title"] = "Görevi Düzenle";
+}
+<div class="row justify-content-center">
+	<div class="col-lg-7">
+		<h1>Görevi Düzenle</h1>
+		<p class="text-muted">Mevcut görev kaydı güncellenir.</p>
+		<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card card-body
+			shadow-sm">
+			<input asp-for="Id" type="hidden" />
+			<partial name="_GorevFormu" model="Model" />
+			<div class="d-flex gap-2">
+				<button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
+				<a asp-action="Index" class="btn btn-outline-secondary">Vazgeç</a>
+			</div>
+		</form>
+	</div>
+</div>
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}
+
+ 

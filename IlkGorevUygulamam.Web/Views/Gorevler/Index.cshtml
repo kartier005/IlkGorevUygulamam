@@ -1,0 +1,117 @@
+﻿@model List<Gorev>
+
+@{
+    ViewData["Title"] = "Görevler";
+}
+
+<div class="mb-4">
+    <p class="text-uppercase text-muted small mb-1">Veritabanı kayıtları</p>
+    <h1>Görevler</h1>
+    <p class="text-muted">Bu listedeki kayıtlar PostgreSQL'deki Gorevler tablosundan gelir.</p>
+</div>
+<form asp-action="Index" method="get" class="card card-body mb-3">
+ <div class="row g-3 align-items-end">
+ <div class="col-md-6">
+ <label for="arama" class="form-label">Başlıkta ara</label>
+ <input id="arama"
+    name="arama"
+    value="@ViewBag.Arama"
+                   class="form-control" placeholder=" Örneğin: duyuru" />
+        </div>
+        <div class="col-md-3">
+            <label for="tamamlandiMi" class="form-label">Durum</label>
+            <select id="tamamlandiMi" name="tamamlandiMi" class="form-select">
+                <option value="">Tümü</option>
+                <option value="false" selected="@(ViewBag.TamamlandiMi is false ? "selected" :
+                        null)">Bekliyor</option>
+                <option value="true" selected="@(ViewBag.TamamlandiMi is true ? "selected" :
+                        null)">Tamamlandı</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="stajyerId" class="form-label">Stajyer</label>
+            <select id="stajyerId"
+                name="stajyerId"
+                asp-items="ViewBag.StajyerFiltresi"
+                class="form-select">
+                <option value="">Tümü</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="kategoriId" class="form-label">Kategori</label>
+            <select id="kategoriId"
+                name="kategoriId"
+                asp-items="ViewBag.KategoriFiltresi"
+                class="form-select">
+                <option value="">Tümü</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Ara</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Temizle</a>
+        </div>
+    </div>
+</form>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Yeni Görev</a>
+    <a asp-action="Bekleyenler" class="btn btn-outline-warning">Yalnız Bekleyenler</a>
+	<a asp-action="Tamamlananlar" class="btn btn-outline-success">Yalnız Tamamlananlar</a>
+    <a asp-action="SonEklenen" class="btn btn-outline-primary">Son Eklenen Görev</a>
+    <a asp-action="Sayim" class="btn btn-outline-dark">Görev Sayısını Göster</a>
+</div>
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">
+        Seçtiğin ölçütlere uygun görev bulunamadı.
+    </div>
+
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Başlık</th>
+                    <th>Durum</th>
+                    <th>Kategori</th>
+                    <th>Atanan Stajyer</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var gorev in Model)
+                {
+                    <tr>
+                        <td>@gorev.Baslik</td>
+                        <td>
+                            @if (gorev.TamamlandiMi)
+                            {
+                                <span class="badge text-bg-success">Tamamlandı</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-warning">Bekliyor</span>
+                            }
+                        </td>
+                        <td>@(gorev.Kategori?.Ad ?? "Kategorisiz")</td>
+                        <td>@(gorev.Stajyer?.AdSoyad ?? "Atanmadı")</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@gorev.Id" class="btn btn-sm btn-outline-primary">
+                                Ayrıntı
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@gorev.Id" class="btn btn-sm btn-outline-secondary">
+                                Düzenle
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@gorev.Id" class="btn btn-sm btn-outline-danger">
+                                Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+    

@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="welcome-card">
+    <span class="status-badge">Bağlantı kuruldu</span>
+    <h1>İlk Görev Uygulamam</h1>
+    <p class="lead mb-0">
+        Uygulama yerel PostgreSQL veritabanına bağlandı.
+    </p>
+</section>
+
+<section class="first-change-card">
+    <p class="section-label">Ana sayfa</p>
+    <h2>Açıklama metni</h2>
+    <p class="change-sentence">Görev, stajyer ve not kayıtları bu uygulamada yönetilir.</p>
+    <p class="file-hint mb-0">
+        Bu metin <code>Views/Home/Index.cshtml</code> dosyasındadır.
+    </p>
+</section>
+
+<section class="next-step-card">
+    <div>
+        <p class="section-label">Veritabanı</p>
+        <h2>Duyurular</h2>
+        <p class="mb-0">Bu sayfada Duyurular tablosundaki üç kayıt listelenir.</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="Duyurular" asp-action="Index">Duyuruları Aç</a>
+</section>

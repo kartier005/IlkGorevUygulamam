@@ -1,0 +1,24 @@
+@model Stajyer
+
+@{
+	ViewData["Title"] = "Stajyer Ayrıntısı";
+}
+
+<div class="row justify-content-center">
+	<div class="col-lg-7">
+		<h1>Stajyer Ayrıntısı</h1>
+
+		<div class="card shadow-sm">
+			<div class="card-body">
+			<h2 class="h4">@Model.AdSoyad</h2>
+			<p><strong>Bölüm:</strong> @(Model.Bolum ?? "Belirtilmedi")</p>
+			<p class="mb-0">
+					<strong>Durum:</strong> @(Model.AktifMi ? "Aktif" : "Pasif")
+			</p>
+		</div>
+	</div>
+
+		<a asp-action="Index" class="btn btn-outline-secondary mt-3">Listeye Dön</a>
+	</div>
+</div>
+

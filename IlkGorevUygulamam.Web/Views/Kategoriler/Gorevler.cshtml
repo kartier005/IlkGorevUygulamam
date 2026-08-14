@@ -1,0 +1,82 @@
+﻿@model IlkGorevUygulamam.Web.ViewModels.KategoriGorevleriViewModel
+
+@{
+	ViewData["Title"] = $"{Model.Kategori.Ad} Kategorisinin Gorevleri";
+}
+<div class="mb-4">
+	<h1>@Model.Kategori.Ad Kategorisinin Gorevleri</h1>
+</div>
+
+<div class="row text-center mb-4 g-3">
+	<div class="col-md-4">
+		<div class="card text-bg-primary h-100">
+			<div class="card-body">
+				<h5 class="card-title">Toplam Gorev</h5>
+				<p class="card-text">@Model.ToplamGorevSayisi</p>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-4">
+		<div class="card text-bg-success h-100">
+			<div class="card-body">
+				<h5 class="card-title">Tamamlanan</h5>
+				<p class="card-text">@Model.TamamlananGorevSayisi</p>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-4">
+		<div class="card text-bg-warning h-100">
+			<div class="card-body">
+				<h5 class="card-title">Bekleyen</h5>
+				<p class="card-text">@Model.BekleyenGorevSayisi</p>
+			</div>
+		</div>
+	</div>
+</div>
+
+@if (Model.Gorevler.Count == 0)
+{
+	<div class="alert alert-info">
+		Bu Kategoriye bağlı görev bulunmamaktadır.
+	</div>
+}
+else
+{
+	<div class="table-responsive mb-4">
+		<table class="table table-striped align-middle">
+			<thead>
+				<tr>
+					<th>Görev Başlığı</th>
+					<th>Durum</th>
+					<th>Atanan Stajyer</th>
+					<th>İşlem</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var gorev in Model.Gorevler)
+				{
+					<tr>
+						<td>@gorev.Baslik</td>
+						<td>
+							@if (gorev.TamamlandiMi)
+							{
+								<span class="badge text-bg-success">Tamamlandı</span>
+							}
+							else
+							{
+								<span class="badge text-bg-warning">Bekliyor</span>
+							}
+						</td>
+						<td>@(gorev.Stajyer?.AdSoyad ?? "Atanmadı")</td>
+						<td>
+							<a asp-controller="Gorevler" asp-action="Details" asp-route-id="@gorev.Id" class="btn btn-sm btn-outline-primary">Görevi Aç</a>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}
+<div>
+	<a asp-action="Index" class="btn btn-outline-secondary">Kategori Listesine Dön</a>
+</div>

@@ -1,0 +1,36 @@
+﻿@model Gorev
+@{
+    ViewData["Title"] = "Görev Ayrıntısı";
+}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1>Görev Ayrıntısı</h1>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h4">@Model.Baslik</h2>
+                <p class="text-muted">
+                    @(string.IsNullOrWhiteSpace(Model.Aciklama)
+                    ? "Bu görev için açıklama yazılmamış."
+                   : Model.Aciklama)
+                </p>
+                <p>
+                    <strong>Atanan stajyer:</strong>
+                    @(Model.Stajyer?.AdSoyad ?? "Atanmadı")
+                </p>
+                <p>
+                    <strong>Kategori:</strong>
+                    @(Model.Kategori?.Ad ?? "Kategorisiz")  
+                </p>
+                @if (Model.TamamlandiMi)
+                {
+                    <span class="badge text-bg-success">Tamamlandı</span>
+                }
+                else
+                {
+                    <span class="badge text-bg-warning">Bekliyor</span>
+                }
+            </div>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary mt-3">Listeye Dön</a>
+    </div>
+</div>

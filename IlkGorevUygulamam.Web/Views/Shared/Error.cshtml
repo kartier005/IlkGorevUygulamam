@@ -1,0 +1,18 @@
+@model ErrorViewModel
+
+@{
+    ViewData["Title"] = "Bir Sorun Oluştu";
+}
+
+<div class="welcome-card">
+    <h1>Bir sorun oluştu</h1>
+    <p class="lead">İşlem tamamlanamadı. Ana sayfaya dönüp tekrar deneyebilirsin.</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Ana Sayfaya Dön</a>
+</div>
+
+@if (Model.ShowRequestId)
+{
+    <p class="text-muted mt-3">
+        <strong>İstek kodu:</strong> <code>@Model.RequestId</code>
+    </p>
+}

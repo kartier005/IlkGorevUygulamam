@@ -1,0 +1,26 @@
+@model List<Duyuru>
+
+@{
+    ViewData["Title"] = "Duyurular";
+}
+
+<div class="page-heading">
+    <p class="section-label">Veritabanı kayıtları</p>
+    <h1>Duyurular</h1>
+    <p>Aşağıdaki kayıtlar PostgreSQL'deki Duyurular tablosundan okunur.</p>
+</div>
+
+<div class="announcement-list">
+    @foreach (var duyuru in Model)
+    {
+        <article class="announcement-card">
+            <span class="announcement-number">@duyuru.Id</span>
+            <div>
+                <h2>@duyuru.Baslik</h2>
+                <p>@duyuru.Aciklama</p>
+            </div>
+        </article>
+    }
+</div>
+
+<a class="btn btn-outline-secondary mt-4" asp-controller="Home" asp-action="Index">Ana Sayfaya Dön</a>
