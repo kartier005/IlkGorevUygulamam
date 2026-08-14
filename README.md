@@ -1,4 +1,4 @@
-# İlk Görev Uygulamam
+# Saski Staj
 
 Staj süresinde geliştirilen, ASP.NET Core MVC mimarisi ile PostgreSQL veritabanı kullanan bir görev yönetim uygulamasıdır.
 
@@ -39,7 +39,7 @@ Görevler, stajyerler, notlar ve kategoriler gibi temel kayıtların oluşturulm
 ### 1. Depoyu klonlayın
 
 ```bash
-git clone https://github.com/KULLANICI_ADINIZ/IlkGorevUygulamam.git
+git clone https://github.com/kartier005/IlkGorevUygulamam.git
 cd IlkGorevUygulamam
 ```
 
